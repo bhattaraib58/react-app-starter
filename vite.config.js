@@ -25,6 +25,7 @@ export default defineConfig({
     env: { VITE_API_BASE_URL: '' },
     setupFiles: ['./src/setupTests.js'],
     coverage: {
+      thresholds: { lines: 80, functions: 80, statements: 80, branches: 70 },
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/index.jsx', 'src/setupTests.js', 'src/**/*.test.{js,jsx}']
     }

@@ -4,7 +4,7 @@ A client-side React 19 starter with JavaScript and JSX, Vite, Vitest and plain C
 
 ## Quick start
 
-Use Node 24 (see [`.nvmrc`](.nvmrc)) and npm.
+Use the Node 24 version in [`.nvmrc`](.nvmrc) and npm.
 
 ```sh
 npm ci
@@ -12,6 +12,10 @@ npm run dev
 ```
 
 Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). Edit [src/components/pages/Home/Home.js](src/components/pages/Home/Home.js) to see changes. No environment file or API key is required.
+
+## Create a project from this starter
+
+Once the owner enables **Template repository** in [GitHub settings](https://github.com/bhattaraib58/react-app-starter/settings), choose [Use this template](https://github.com/bhattaraib58/react-app-starter/generate). Clone the new repository, update the package name and repository links, and run `npm install --package-lock-only` to sync the lockfile.
 
 ## Connect Express
 
@@ -51,7 +55,19 @@ The auth imports, token header and login redirect in the utility are commented o
 | `npm run test:coverage`              | Generate a coverage report under `coverage/`      |
 | `npm run build`                      | Build static files in `dist/`                     |
 | `npm start`                          | Preview the existing build locally                |
-| `npm run check`                      | Run the same lint, coverage and build steps as CI |
+| `npm run check`                      | Run lint, coverage and the production build       |
+| `npm run test:e2e`                   | Run the Chromium suite against a separate preview |
+
+## CI and releases
+
+[CI](.github/workflows/ci.yml) runs on pull requests, pushes to `main` and manual dispatch. It runs `npm run check` and the Chromium suite. The [PR template](.github/PULL_REQUEST_TEMPLATE.md) includes verification and release notes.
+
+- Vitest requires at least 80% coverage for lines, statements and functions and 70% for branches. Adjust the thresholds in [vite.config.js](vite.config.js).
+- ESLint runs the recommended JSX accessibility rules. The npm override keeps ESLint 10 because `eslint-plugin-jsx-a11y` 6.10.2 declares peer support through ESLint 9.
+
+For a release, run `npm version patch --no-git-tag-version` (or use `minor` or `major`) and include both package files in the PR. After a successful merge to `main`, a version increase creates a GitHub release with generated notes. Prerelease versions receive the prerelease flag.
+
+Direct pushes and the initial addition of `package.json` skip automatic publishing. To publish the current version manually, run **CI** from the Actions tab on `main`. Existing releases are skipped. A conflicting tag blocks publication.
 
 ## Developer tooling
 

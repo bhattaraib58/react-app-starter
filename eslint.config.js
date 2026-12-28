@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
 import jsdoc from 'eslint-plugin-jsdoc';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import hooks from 'eslint-plugin-react-hooks';
 import refresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
@@ -61,7 +62,7 @@ export default defineConfig(
   {
     files: ['src/**/*.{js,jsx}'],
     languageOptions: { globals: globals.browser, parserOptions: { ecmaFeatures: { jsx: true } } },
-    extends: [hooks.configs.flat.recommended, refresh.configs.vite],
+    extends: [jsxA11y.flatConfigs.recommended, hooks.configs.flat.recommended, refresh.configs.vite],
     rules: {
       'jsdoc/require-jsdoc': [
         'error',
