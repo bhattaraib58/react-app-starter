@@ -1,15 +1,32 @@
 import react from '@vitejs/plugin-react';
+import { transformWithOxc } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+// Component files use .js alongside their index.js and CSS module.
+const componentJsx = {
+  name: 'component-jsx',
+  enforce: 'pre',
+  transform(code, id) {
+    if (/\/src\/(components|assets\/iconComponents)\/.*\.js$/.test(id)) {
+      return transformWithOxc(code, id, { lang: 'jsx' });
+    }
+
+    return;
+  }
+};
+
 export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    tsconfigPaths: true
-  },
+  plugins: [componentJsx, react()],
+  optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } } },
+  resolve: { tsconfigPaths: true },
   test: {
+    include: ['src/**/*.test.{js,jsx}'],
     environment: 'jsdom',
     env: { VITE_API_BASE_URL: '' },
-    setupFiles: ['./tests/setup.js'],
-    coverage: { include: ['src/**/*.{js,jsx}'], exclude: ['src/main.jsx'] }
+    setupFiles: ['./src/setupTests.js'],
+    coverage: {
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/index.jsx', 'src/setupTests.js', 'src/**/*.test.{js,jsx}']
+    }
   }
 });

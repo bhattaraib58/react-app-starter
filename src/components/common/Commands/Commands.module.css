@@ -1,0 +1,77 @@
+.command {
+  display: flex;
+  align-items: center;
+  height: 57px;
+  gap: 12px;
+}
+
+.command svg {
+  width: 17px;
+  height: 17px;
+}
+
+.command + .command {
+  border-top: 1px solid var(--line);
+}
+
+.command code {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.command code:before {
+  content: '$';
+  color: var(--accent);
+  margin-right: 11px;
+}
+
+.command span {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.command button {
+  color: var(--muted);
+}
+
+@media (max-width: 950px) {
+  .command {
+    gap: 4px;
+  }
+
+  .command span {
+    font-size: 12px;
+  }
+
+  .command code {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 590px) {
+  .command code:before {
+    margin-right: 5px;
+  }
+}
+
+@media (max-width: 390px) {
+  .command span:empty {
+    display: none;
+  }
+
+  .command {
+    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+
+  .command button {
+    grid-area: 1/2/3;
+  }
+
+  .command span {
+    margin: 0;
+  }
+}

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). Edit [src/App.jsx](src/App.jsx) to see changes. No environment file or API key is required.
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). Edit [src/components/pages/Home/Home.js](src/components/pages/Home/Home.js) to see changes. No environment file or API key is required.
 
 ## Connect Express
 
@@ -19,7 +19,27 @@ Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). E
 2. Copy [`.env.example`](.env.example) to `.env.local` in this project and set `VITE_API_BASE_URL=http://localhost:8080`. Append the server's `APP_BASE_PATH` if configured.
 3. Restart Vite. The playground should show **Live API**. Select `/health`, `/ready` or `/test` and click **Run** to inspect the HTTP status and JSON.
 
-An empty URL selects **Mock API** and uses local examples. Live failures stay visible. Requests time out after ten seconds. For cross-origin deployments, allow the frontend origin in the server's `CORS_ORIGINS`. Vite embeds public settings at build time. Keep secrets on the server.
+An empty URL selects **Mock API** and uses local examples. Live failures stay visible. For cross-origin deployments, allow the frontend origin in the server's `CORS_ORIGINS`. Vite embeds public settings at build time. Keep secrets on the server.
+
+Open [the playground](http://localhost:5173/playground) to change the request timeout. TanStack Query caches results by endpoint. Click **Run** to refresh.
+
+## Project structure
+
+- [App.jsx](src/App.jsx) loads shared styles and the [query client](src/utilities/queryClient.js). [Router.js](src/components/Router.js) maps [route constants](src/constants/routes.js) to pages inside [AppPortal](src/components/AppPortal.js).
+- Put pages in [components/pages](src/components/pages) and shared UI in [components/common](src/components/common). Each folder contains an `index.js`, a named component and its CSS module. Shared resets and typography live in [styles](src/styles).
+- Define API paths in [endpoints.js](src/constants/endpoints.js). [Services](src/services) call Axios, [hooks](src/hooks) manage queries and [validators](src/validators) hold form rules.
+
+## HTTP requests
+
+[utilities/httpUtil](src/utilities/httpUtil.js) configures Axios with `appConfig.baseApiURI`. Requests return the Axios response. Failures expose `errors`, `originalResponse` and `status`.
+
+```js
+import { get } from 'utilities/httpUtil';
+
+const { data } = await get('/health');
+```
+
+The auth imports, token header and login redirect in the utility are commented out until the app provides those dependencies.
 
 ## Commands
 
@@ -35,23 +55,26 @@ An empty URL selects **Mock API** and uses local examples. Live failures stay vi
 
 ## Developer tooling
 
-`npm ci` sets up Husky through the `prepare` script. On commit, lint-staged runs ESLint with automatic fixes on staged JavaScript and JSX, then formats those files with Prettier. It also formats staged CSS, HTML, JSON, Markdown and YAML. Unresolved lint errors or warnings block the commit. CI skips hook installation and runs `npm run check` across the project.
+`npm ci` sets up Husky through the `prepare` script. On commit, lint-staged runs ESLint on staged JavaScript and JSX and Prettier on supported files. Prettier handles CSS formatting. Unresolved lint errors or warnings block the commit. CI skips hook installation and runs `npm run check` across the project.
+
+Leave a blank line after the import block, before `return` and `throw`, and around standalone hook calls and function declarations. Consecutive assignments such as `const value = useWatch(...)` can stay together. Use ES module imports, strict equality and explicit type conversions. Only `console.warn` and `console.error` are allowed.
 
 If a formatting fix overlaps an unstaged edit in the same file, lint-staged can stop and restore the original changes. Format the file first, then use `git add -p` to select the intended edits again.
 
 Write local imports from the root of `src/` in both the app and tests. Keep package imports unchanged. Avoid naming files or directories directly under `src/` after installed packages.
 
 ```js
-import { request } from 'features/api/client';
+import ROUTES from 'constants/routes';
 ```
 
-[EditorConfig](.editorconfig) sets two-space indentation and LF line endings. Document reusable functions with JSDoc where the inputs or return value need explanation, as in [the API client](src/features/api/client.js).
+[EditorConfig](.editorconfig) sets two-space indentation and LF line endings. ESLint requires JSDoc for functions, components, hooks and methods in `src/`, including functions assigned to variables. Document each parameter with a typed `@param` and describe the return type and value with `@returns`. Async functions must document their promise. Inline callbacks are exempt. See [the playground service](src/services/playground.js) for an example.
+
+Run `npx playwright install --only-shell chromium` once, then `npm run test:e2e`. Playwright serves an isolated build on port 5199 and intercepts API requests.
 
 ## Make it yours
 
-- Replace the demo in `src/App.jsx` and update `index.html`, `public/` and `package.json` with your branding and links. Remove unused demo styles, components and tests.
-- Keep related UI and data access together, as in [src/features/api](src/features/api). Test user interactions in [tests](tests) with React Testing Library. The test config forces mock mode so local environment files can't redirect unit tests to a live service.
-- Add React Router when screens need their own URLs. Consider TanStack Query once multiple views share remote data or need caching and invalidation.
-- Deploy `dist/` at the root of a static host after building with your public API URL. If you add history-based routing, configure a fallback to `index.html` for app routes.
+- Replace the demo in `src/components/pages/Home/Home.js` and update `index.html`, `src/assets/` and `package.json` with your branding and links. Remove unused demo styles, components and tests.
+- Test user interactions in [src/**tests**](src/__tests__) with React Testing Library. The test config forces mock mode so local environment files can't redirect unit tests to a live service.
+- Deploy `dist/` at the root of a static host after building with your public API URL. Configure a fallback to `index.html` for app routes so direct visits to `/playground` work.
 
 [MIT license](LICENSE)

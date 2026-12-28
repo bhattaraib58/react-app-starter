@@ -1,6 +1,13 @@
-export default function Layers() {
+/**
+ * Draw the decorative React illustration on the home page.
+ *
+ * @param {object} props - Illustration properties.
+ * @param {string} [props.className] - CSS class for sizing and positioning the illustration.
+ * @returns {React.JSX.Element} An inline SVG hidden from assistive technology.
+ */
+export default function Layers({ className }) {
   return (
-    <svg className="layers" viewBox="0 0 480 320" aria-hidden="true">
+    <svg className={className} viewBox="0 0 480 320" aria-hidden="true">
       <defs>
         <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="9" cy="9" r="1" fill="currentColor" opacity=".25" />

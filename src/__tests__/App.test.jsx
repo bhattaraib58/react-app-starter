@@ -1,12 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+
+import queryClient from 'utilities/queryClient';
 import App from 'App';
+
+afterEach(() => queryClient.clear());
 
 it('runs mock requests offline and clears stale results on endpoint change', async () => {
   const user = userEvent.setup();
-  const fetch = vi.fn();
-  vi.stubGlobal('fetch', fetch);
+  const send = vi.spyOn(XMLHttpRequest.prototype, 'send');
   render(<App />);
   const run = screen.getByRole('button', { name: 'Run' });
   await user.click(run);
@@ -15,7 +18,7 @@ it('runs mock requests offline and clears stale results on endpoint change', asy
   expect(screen.queryByText(/"ok"/)).toBeNull();
   await user.click(run);
   expect(await screen.findByText(/"ready"/)).toBeVisible();
-  expect(fetch).not.toHaveBeenCalled();
+  expect(send).not.toHaveBeenCalled();
 });
 
 it('copies the selected command', async () => {
