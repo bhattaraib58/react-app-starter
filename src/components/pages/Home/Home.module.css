@@ -1,20 +1,10 @@
-.stack,
 .eyebrow {
   display: flex;
   align-items: center;
 }
 
 .hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: 32px 0;
-  position: relative;
-}
-
-.layers {
-  width: 44%;
-  color: var(--muted);
 }
 
 .eyebrow {
@@ -32,76 +22,39 @@
   border-radius: 100%;
 }
 
-.stack {
-  gap: 9px;
-  margin-top: 30px;
-  flex-wrap: wrap;
+.intro h1 {
+  margin: 17px 0 14px;
+  font-size: clamp(46px, 6.4vw, 80px);
+  font-weight: 740;
+  letter-spacing: -0.074em;
+  line-height: 1.08;
 }
 
-.stack a {
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 8px;
-  padding: 7px 11px;
-  font-size: 13px;
+.intro h1 span {
+  color: var(--accent);
 }
 
-.panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
+.intro p {
+  color: var(--muted);
+  font-size: 18px;
+  letter-spacing: -0.4px;
 }
 
-@media (max-width: 950px) {
-  .stack a {
-    padding: 6px;
-  }
-
-  .stack {
-    gap: 5px;
-  }
-}
-
-@media (max-width: 800px) {
-  .panels {
-    grid-template-columns: 1fr;
-  }
-
-  .layers {
-    position: absolute;
-    right: 0;
-    width: 32%;
-    top: 28px;
-  }
-
-  .hero {
-    padding: 44px 0;
-  }
-
-  .stack {
-    margin-top: 24px;
-  }
+.intro p code {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: var(--chip);
+  color: var(--text);
+  font-size: 0.88em;
 }
 
 @media (max-width: 590px) {
-  .layers {
-    display: none;
+  .intro p {
+    font-size: 16px;
   }
 
-  .stack a {
-    font-size: 11px;
-    gap: 4px;
-  }
-
-  .stack img {
-    width: 15px;
-    height: 15px;
-  }
-}
-
-@media (max-width: 390px) {
-  .stack img {
-    display: none;
+  .intro h1 {
+    font-size: 12.6vw;
   }
 }
 

@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { ArrowUpRight, Moon, Sun, BookOpen } from 'lucide-react';
 import { Link, Outlet } from 'react-router';
+import { ArrowUpRight, Moon, Sun, BookOpen } from 'lucide-react';
 
+import appConfig from 'appConfig';
 import ROUTES from 'constants/routes';
 import logo from 'assets/icons/stack.svg';
 
 import styles from 'components/AppPortal.module.css';
 
-const repo = 'https://github.com/bhattaraib58/react-app-starter';
+const frontendRepo = 'https://github.com/bhattaraib58/react-app-starter';
+const backendRepo = 'https://github.com/bhattaraib58/nodejs-api-starter';
 
 /**
  * Apply the saved theme and render the current page inside the shared layout.
@@ -33,13 +35,13 @@ function AppPortal() {
         <nav>
           <Link className={styles.brand} to={ROUTES.HOME}>
             <img src={logo} alt="" width="30" />
-            React Starter
+            {appConfig.app.name}
           </Link>
-          <a href={repo + '#readme'}>
+          <a href={frontendRepo + '#readme'} target="_blank" rel="noopener noreferrer">
             <BookOpen />
             Docs
           </a>
-          <a href={repo}>
+          <a href={frontendRepo} target="_blank" rel="noopener noreferrer">
             GitHub
             <ArrowUpRight />
           </a>
@@ -51,8 +53,8 @@ function AppPortal() {
       <main>
         <Outlet />
         <footer>
-          React Starter <span>v1.0.0</span>
-          <a href="https://github.com/bhattaraib58/nodejs-api-starter">
+          {appConfig.app.name} <span>v{appConfig.app.version}</span>
+          <a href={backendRepo} target="_blank" rel="noopener noreferrer">
             Node.js API Starter <ArrowUpRight />
           </a>
         </footer>

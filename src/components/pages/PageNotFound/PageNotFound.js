@@ -13,7 +13,9 @@ function PageNotFound() {
   return (
     <div className={styles.container}>
       <h1>Page not found</h1>
-      <Link to={ROUTES.HOME}>Back to home</Link>
+      <Link className={styles.homeLink} to={ROUTES.HOME}>
+        Back to home
+      </Link>
     </div>
   );
 }

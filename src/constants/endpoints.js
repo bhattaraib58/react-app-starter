@@ -1,7 +1,5 @@
 const endpoints = {
-  health: '/health',
-  ready: '/ready',
-  test: '/test'
+  health: '/health'
 };
 
 export default endpoints;

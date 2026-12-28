@@ -1,8 +1,9 @@
+import process from 'node:process';
 import react from '@vitejs/plugin-react';
-import { transformWithOxc } from 'vite';
+import { loadEnv, transformWithOxc } from 'vite';
 import { defineConfig } from 'vitest/config';
 
-// Component files use .js alongside their index.js and CSS module.
+// Component files use .js alongside their index.js and CSS modules.
 const componentJsx = {
   name: 'component-jsx',
   enforce: 'pre',
@@ -15,19 +16,24 @@ const componentJsx = {
   }
 };
 
-export default defineConfig({
-  plugins: [componentJsx, react()],
-  optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } } },
-  resolve: { tsconfigPaths: true },
-  test: {
-    include: ['src/**/*.test.{js,jsx}'],
-    environment: 'jsdom',
-    env: { VITE_API_BASE_URL: '' },
-    setupFiles: ['./src/setupTests.js'],
-    coverage: {
-      thresholds: { lines: 80, functions: 80, statements: 80, branches: 70 },
-      include: ['src/**/*.{js,jsx}'],
-      exclude: ['src/index.jsx', 'src/setupTests.js', 'src/**/*.test.{js,jsx}']
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+
+  return {
+    plugins: [componentJsx, react()],
+    optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } } },
+    resolve: { tsconfigPaths: true },
+    server: { port: Number(env.VITE_PORT) || 5173, strictPort: true },
+    test: {
+      include: ['src/**/*.test.{js,jsx}'],
+      environment: 'jsdom',
+      env: { VITE_API_BASE_URL: '', VITE_PORT: '5173' },
+      setupFiles: ['./src/setupTests.js'],
+      coverage: {
+        thresholds: { lines: 80, functions: 80, statements: 80, branches: 70 },
+        include: ['src/**/*.{js,jsx}'],
+        exclude: ['src/index.jsx', 'src/setupTests.js', 'src/**/*.test.{js,jsx}']
+      }
     }
-  }
+  };
 });

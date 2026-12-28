@@ -1,32 +1,22 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, it, vi } from 'vitest';
+import { beforeEach, expect, it } from 'vitest';
 
-import queryClient from 'utilities/queryClient';
 import App from 'App';
 
-afterEach(() => queryClient.clear());
+beforeEach(() => window.history.pushState({}, '', '/'));
 
-it('runs mock requests offline and clears stale results on endpoint change', async () => {
-  const user = userEvent.setup();
-  const send = vi.spyOn(XMLHttpRequest.prototype, 'send');
+it('renders the starter home page', () => {
   render(<App />);
-  const run = screen.getByRole('button', { name: 'Run' });
-  await user.click(run);
-  expect(await screen.findByText(/"ok"/)).toBeVisible();
-  await user.selectOptions(screen.getByRole('combobox'), '/ready');
-  expect(screen.queryByText(/"ok"/)).toBeNull();
-  await user.click(run);
-  expect(await screen.findByText(/"ready"/)).toBeVisible();
-  expect(send).not.toHaveBeenCalled();
+  expect(screen.getByRole('heading', { name: 'React Starter.' })).toBeVisible();
+  expect(screen.getByText('Home.js')).toBeVisible();
 });
 
-it('copies the selected command', async () => {
-  const user = userEvent.setup();
+it('shows a home link for unknown routes', () => {
+  window.history.pushState({}, '', '/not-a-page');
   render(<App />);
-  await user.click(screen.getByRole('button', { name: 'Copy npm test' }));
-  expect(await navigator.clipboard.readText()).toBe('npm test');
-  expect(screen.getByText('Copied!')).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
 });
 
 it('remembers the theme after remount', async () => {

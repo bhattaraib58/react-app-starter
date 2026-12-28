@@ -5,6 +5,31 @@
   align-items: center;
 }
 
+.layout a {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.layout nav a:not(.brand),
+.layout footer a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.layout a:hover,
+.layout button:hover {
+  color: var(--accent);
+}
+
+.layout nav button:hover {
+  background: var(--chip);
+}
+
 .layout nav svg,
 .layout footer svg {
   width: 17px;
@@ -35,7 +60,14 @@
 }
 
 .layout nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--card);
 }
 

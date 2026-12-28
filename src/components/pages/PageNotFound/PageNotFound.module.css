@@ -2,3 +2,23 @@
   max-width: 720px;
   margin: 48px auto;
 }
+
+.container .homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 20px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.container .homeLink:hover {
+  background: var(--accent);
+  color: white;
+}
