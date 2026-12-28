@@ -1,0 +1,141 @@
+/* color */
+.errors {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-error);
+}
+
+.success {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-success);
+}
+
+.warn {
+  color: orange;
+}
+
+.infoMessage {
+  color: #555555;
+}
+
+.invalid {
+  color: grey;
+}
+
+/* Font Size */
+.fs-13 {
+  font-size: 13px;
+}
+
+.fs-14 {
+  font-size: 14px;
+}
+
+.fs-15 {
+  font-size: 15px;
+}
+
+.fs-16 {
+  font-size: 16px;
+}
+
+.fs-17 {
+  font-size: 17px;
+}
+
+.fs-18 {
+  font-size: 18px;
+}
+
+.fs-19 {
+  font-size: 19px;
+}
+
+.fs-20 {
+  font-size: 20px;
+}
+
+.fs-21 {
+  font-size: 21px;
+}
+
+.fs-22 {
+  font-size: 22px;
+}
+
+.fs-28 {
+  font-size: 28px;
+}
+
+.fs-30 {
+  font-size: 30px;
+}
+
+.fs-36 {
+  font-size: 36px;
+}
+
+/* font weight */
+.fw-300 {
+  font-weight: 300;
+}
+
+.fw-400 {
+  font-weight: 400;
+}
+
+.fw-500 {
+  font-weight: 500;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.fw-700 {
+  font-weight: 700;
+}
+
+.fw-800 {
+  font-weight: 800;
+}
+
+.fw-900 {
+  font-weight: 900;
+}
+
+.fw-700-imp {
+  font-weight: 700 !important;
+}
+
+/* alignment */
+.text-align-center {
+  text-align: center;
+}
+
+.text-align-left {
+  text-align: left;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+/* Text Transformation */
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-underline,
+.underline-text {
+  text-decoration: underline;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.initial {
+  text-transform: initial !important;
+}

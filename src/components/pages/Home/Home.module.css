@@ -1,0 +1,67 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+}
+
+.hero {
+  padding: 32px 0;
+}
+
+.eyebrow {
+  font: 600 12px monospace;
+  letter-spacing: 1.6px;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.eyebrow i {
+  width: 8px;
+  height: 8px;
+  background: #20ac6a;
+  box-shadow: 0 0 0 4px #24b76a19;
+  border-radius: 100%;
+}
+
+.intro h1 {
+  margin: 17px 0 14px;
+  font-size: clamp(46px, 6.4vw, 80px);
+  font-weight: 740;
+  letter-spacing: -0.074em;
+  line-height: 1.08;
+}
+
+.intro h1 span {
+  color: var(--accent);
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+
+.intro p code {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: var(--chip);
+  color: var(--text);
+  font-size: 0.88em;
+}
+
+@media (max-width: 590px) {
+  .intro p {
+    font-size: 16px;
+  }
+
+  .intro h1 {
+    font-size: 12.6vw;
+  }
+}
+
+.intro {
+  min-width: 0;
+}
+
+.intro code {
+  overflow-wrap: anywhere;
+}
