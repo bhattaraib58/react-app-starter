@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
-import App from '../src/App';
+import App from 'App';
 
 it('runs mock requests offline and clears stale results on endpoint change', async () => {
   const user = userEvent.setup();

@@ -21,7 +21,8 @@
     "lint": "npm run prettier && npm run eslint",
     "lint:fix": "npm run prettier:fix && npm run eslint:fix",
     "check": "npm run lint && npm run test:coverage && npm run build",
-    "bootstrap": "npm ci"
+    "bootstrap": "npm ci",
+    "prepare": "husky"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
@@ -41,9 +42,18 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
+    "husky": "^9.1.7",
     "jsdom": "^29.1.1",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs}": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{css,html,json,md,yaml,yml}": "prettier --write"
   }
 }

@@ -33,6 +33,20 @@ An empty URL selects **Mock API** and uses local examples. Live failures stay vi
 | `npm start`                          | Preview the existing build locally                |
 | `npm run check`                      | Run the same lint, coverage and build steps as CI |
 
+## Developer tooling
+
+`npm ci` sets up Husky through the `prepare` script. On commit, lint-staged runs ESLint with automatic fixes on staged JavaScript and JSX, then formats those files with Prettier. It also formats staged CSS, HTML, JSON, Markdown and YAML. Unresolved lint errors or warnings block the commit. CI skips hook installation and runs `npm run check` across the project.
+
+If a formatting fix overlaps an unstaged edit in the same file, lint-staged can stop and restore the original changes. Format the file first, then use `git add -p` to select the intended edits again.
+
+Write local imports from the root of `src/` in both the app and tests. Keep package imports unchanged. Avoid naming files or directories directly under `src/` after installed packages.
+
+```js
+import { request } from 'features/api/client';
+```
+
+[EditorConfig](.editorconfig) sets two-space indentation and LF line endings. Document reusable functions with JSDoc where the inputs or return value need explanation, as in [the API client](src/features/api/client.js).
+
 ## Make it yours
 
 - Replace the demo in `src/App.jsx` and update `index.html`, `public/` and `package.json` with your branding and links. Remove unused demo styles, components and tests.

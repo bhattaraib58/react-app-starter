@@ -7,6 +7,13 @@ const examples = {
 export const endpoints = Object.keys(examples);
 export const apiBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '');
 
+/**
+ * Fetch a playground response, preserving the status even for HTTP errors.
+ *
+ * @param {keyof typeof examples} endpoint
+ * @param {string} [base] API base URL. An empty string selects local examples.
+ * @returns {Promise<{status: number, body: unknown}>}
+ */
 export async function request(endpoint, base = apiBase) {
   if (!base) return { status: 200, body: examples[endpoint] };
   const response = await fetch(base + endpoint, {

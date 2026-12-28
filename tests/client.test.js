@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { request } from '../src/features/api/client';
+import { request } from 'features/api/client';
 
 it('preserves an API prefix and displays JSON from non-success responses', async () => {
   const body = { data: { status: 'shutting_down' } };

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ArrowUpRight, Moon, Sun, BookOpen } from 'lucide-react';
-import Commands from './Commands';
-import Playground from './features/api/Playground';
-import Layers from './Layers';
+import Commands from 'Commands';
+import Playground from 'features/api/Playground';
+import Layers from 'Layers';
 
 const repo = 'https://github.com/bhattaraib58/react-app-starter';
 

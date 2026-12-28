@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Braces, ChevronDown, Play } from 'lucide-react';
-import { apiBase, endpoints, request } from './client';
+import { apiBase, endpoints, request } from 'features/api/client';
 
 export default function Playground() {
   const [endpoint, setEndpoint] = useState('/health');
